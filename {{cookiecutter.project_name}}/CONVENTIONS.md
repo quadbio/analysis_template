@@ -32,9 +32,8 @@ All analysis lives in task directories, `analysis/<dataset>/<topic>/<lane>_<name
 - `<lane>` is `human` or `agent`; the README's author line says who: a name, or the model.
 - `vN` counts the answers to one question across both lanes: `human_markers_v1` may be followed by
   `agent_markers_v2`. `analysis-workflow new` refuses any other version than the next, but for a port.
-- A task is edited freely until its first write-back to a shared object or until other tasks read its outputs (for
-  an agent's task: its merge). After that it is frozen, and a change is the next version, whose README names the
-  one it follows.
+- A task is edited freely until its session ends: its last PR merged and its write-backs signed off. After that it
+  is frozen, and a change is the next version, whose README names the one it follows.
 
 | in a task | tracked | holds |
 | --- | --- | --- |
