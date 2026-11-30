@@ -44,12 +44,12 @@ moving it is still cheap.
 
 ### 3. The task contract
 
-Work belongs in a task directory `analysis/<dataset>/<topic>/.../<lane>_<name>_vN/`. Check that its README's
-content is real: the deliverables, a short summary of each PR. An edit to a frozen task's directory (one written
-back from, or merged) is a finding, other than to its `inputs.yaml`: analysis moves forward, and a new version
-names the one it follows. A task is one branch merged through one or more PRs, so a directory whose earlier PRs (its README lists
-them) came from this PR's branch is this task's own, not an earlier one. Outputs written outside the task directory,
-other than to a shared object, are a finding.
+Work belongs in a task directory `analysis/<dataset>/<topic>/.../<lane>_<name>_vN/`. Check that its README's content is
+real: the deliverables, a short summary of each PR. An edit to a frozen task's directory (one whose session has ended:
+its last PR merged, its write-backs signed off) is a finding, other than to its `inputs.yaml`: analysis moves forward,
+and a new version names the one it follows. A task is one branch merged through one or more PRs, so a directory whose
+earlier PRs (its README lists them) came from this PR's branch is this task's own, not an earlier one. Outputs written
+outside the task directory, other than to a shared object, are a finding.
 
 **Declared inputs.** Each task directory holds `inputs.yaml`: the stores, with the keys used, and the files its
 code consumes. Extract a task's inputs from its scripts and notebooks yourself, before reading its `inputs.yaml`:
