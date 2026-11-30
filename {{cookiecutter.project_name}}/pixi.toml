@@ -28,9 +28,6 @@ slepc4py = "*"
 # Shapely from conda to avoid pygeos build issues
 shapely = "*"
 
-# Draws `analysis-workflow trace --format pdf`
-graphviz = "*"
-
 [pypi-dependencies]
 # Compatibility fix: cuML (rapids dependency) incompatible with sklearn 1.8
 # https://github.com/rapidsai/cuml/issues/6426
@@ -65,7 +62,7 @@ session-info2 = "*"
 # Local editable package for path helpers
 {{ cookiecutter.package_name | replace('_', '-') }} = { path = ".", editable = true }
 # Task directories, task paths and additive write-back (CONVENTIONS.md)
-analysis-workflow = ">=0.14"
+analysis-workflow = ">=0.15"
 igraph = ">=1.0.0, <2"
 celltypist = ">=1.7.1, <2"
 

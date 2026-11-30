@@ -110,7 +110,9 @@ tasks accumulate.
 
 - Never write an in-memory object over a working object: it erases what others added since it was read. Changing
   or removing a key means a new dated copy. In it a key may be dropped; one whose values change gets a new name,
-  so a name stands for the same values in every copy.
+  so a name stands for the same values in every copy. Its `writes` block names the original,
+  `%%writes <copy> --copy-of <original>`: each copied key keeps the record of the task that made it, and the
+  block credits only keys the original lacks.
 - Create one with `adata.write_zarr(path, consolidate_metadata=False)` in a `writes` block, at a path that doesn't
   exist yet. Readers of a consolidated store never see keys added later, so `commit_adata` refuses one.
 - Give keys descriptive names, and say what each holds in the task README's Write-back section.
@@ -143,12 +145,10 @@ inputs once the task is finished.
 
 ```bash
 pixi run analysis-workflow trace <store> <key>      # or: trace <file>
-pixi run analysis-workflow trace <store> <key> --format pdf --output <file>.pdf
 ```
 
-then shows the tasks and artifacts a key or a file rests on, back to the raw data, and fails on a task whose
-inputs are not declared. The second form draws the tasks as a graph. The plugin's `trace-lineage` skill writes
-both up, as a graph and a summary.
+then lists, as JSON, the tasks a key or a file rests on, back to the raw data, and what each took from which; it
+fails on a task whose inputs are not declared. The plugin's `trace-lineage` skill writes it up as a summary.
 
 ## Exceptions
 
