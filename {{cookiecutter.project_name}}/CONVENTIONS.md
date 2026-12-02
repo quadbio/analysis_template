@@ -134,6 +134,10 @@ everything in the root `resources/`, it is tracked, unlike `data/<dataset>/resou
 - A script reads the file from its own checkout (`analysis_workflow.checkout(__file__)`), not the main one, so a
   branch that changes it sees the change.
 
+Spatial plots show a sample as its image does: y points down, with no rotation or flip per task. Plot through a
+function that does this (spatialdata-plot, the spatial plots of scanpy and squidpy); a plain matplotlib plot of
+spatial coordinates calls `ax.invert_yaxis()`.
+
 ## What an artifact rests on
 
 Two records answer it. A store records which task wrote each of its keys (Data, above). A task's `inputs.yaml`
