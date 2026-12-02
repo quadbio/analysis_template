@@ -113,7 +113,7 @@ tasks accumulate.
   `%%writes <copy> --copy-of <original>`: each copied key keeps the record of the task that made it, and the
   block credits only keys the original lacks.
 - Create one with `adata.write_zarr(path, consolidate_metadata=False)` in a `writes` block, at a path that doesn't
-  exist yet. Readers of a consolidated store never see keys added later, so `commit_adata` refuses one.
+  exist yet. Why unconsolidated: the analysis-workflow skill's `references/storage.md`.
 - Give keys descriptive names, and say what each holds in the task README's Write-back section.
 - Labels: one categorical `obs` column, colours in `uns["<key>_colors"]`.
 - A result that would grow the object materially (`analyze_anndata_size`) becomes a standalone AnnData on the same
